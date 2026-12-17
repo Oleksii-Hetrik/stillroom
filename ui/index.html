@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Stillroom · English reader</title>
+  <link rel="stylesheet" href="/ui/style.css" />
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 45 36" aria-hidden="true">
+          <path
+            d="M3 15v7m6-13v18M15 4v28m6-20v12m6-16v20m6-22v24m6-16v8"
+          /></svg
+        >Stillroom
+      </div>
+      <span class="local"><i></i> Local reader</span
+      ><button id="samples">Voice samples ↗</button>
+    </header>
+    <main>
+      <aside>
+        <div class="cap">01 &nbsp; Source</div>
+        <div class="tabs">
+          <button id="paste" aria-pressed="true">Paste text</button
+          ><button id="upload" aria-pressed="false">Open file</button>
+        </div>
+        <textarea
+          id="source"
+          aria-label="Source material"
+          spellcheck="false"
+          placeholder="Paste a passage, notes, or code…"
+        ></textarea>
+        <label id="drop" hidden
+          ><input type="file" id="file" hidden /><strong id="filename"
+            >Choose a file or drop it here</strong
+          ><small>Documents, images, tables or code · 20 MB</small></label
+        >
+        <div class="examples">
+          Try <button data-n="0">Notes</button><button data-n="1">Code</button
+          ><button data-n="2">Table</button><button data-n="3">Chart</button>
+        </div>
+        <label class="field"
+          >Read as<select id="mode">
+            <option value="auto">Auto · detect content</option>
+            <option value="mixed">Auto · mixed content</option>
+            <option value="code">Explain code</option>
+            <option value="table">Read a table</option>
+            <option value="ocr">Transcribe image</option>
+            <option value="explain">Explain content</option>
+            <option value="script">Plain script</option>
+          </select></label
+        >
+        <label class="check"
+          ><input type="checkbox" id="describe" checked /> Include short link
+          labels</label
+        >
+        <button class="primary" id="prepare">
+          Prepare narration <span>→</span>
+        </button>
+        <div class="divider"></div>
+        <div class="cap">02 &nbsp; Narrator</div>
+        <label class="field"
+          >Voice<select id="voice">
+            <option value="Velvet">Velvet · warm</option>
+            <option value="Scout">Scout · casual</option>
+            <option value="Major">Major · firm</option>
+            <option value="Atlas">Atlas · British</option>
+            <option value="Piper">Piper · bright</option>
+          </select></label
+        >
+        <div id="tones" class="tabs">
+          <button aria-pressed="true">Soft</button><button>Natural</button
+          ><button>Focused</button>
+        </div>
+        <label class="field"
+          >Engine<select id="engine">
+            <option value="Kokoro">Kokoro · fast</option>
+            <option value="VoiceDesign">VoiceDesign · GPU</option>
+          </select></label
+        >
+        <small id="hint">Soft uses a slower pace and lower volume.</small>
+        <label class="check"
+          ><input id="comfy" type="checkbox" /> Route audio through ComfyUI ·
+          8191</label
+        >
+      </aside>
+      <article>
+        <section class="paper">
+          <div class="overline">
+            <span class="cap">Reading window</span>
+            <div>
+              <button hidden id="cancel">Cancel</button
+              ><button id="edit">Edit script</button>
+            </div>
+          </div>
+          <h1 id="title">The quiet hour</h1>
+          <div id="meta"></div>
+          <div id="lines" aria-label="Narration text"></div>
+          <textarea hidden id="editor" aria-label="Edit narration"></textarea>
+        </section>
+        <footer>
+          <div class="transport">
+            <button id="prev" aria-label="Previous sentence">❮</button
+            ><button id="play" aria-label="Play">▶</button
+            ><button id="next" aria-label="Next sentence">❯</button>
+            <div class="track">
+              <div>
+                <span id="position">Ready</span><span id="clock">0:00</span>
+              </div>
+              <input
+                type="range"
+                aria-label="Seek within sentence"
+                id="seek"
+                min="0"
+                max="1000"
+                value="0"
+              />
+            </div>
+            <select id="speed" aria-label="Playback speed">
+              <option value="0.8">0.8×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.2">1.2×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+          <div class="bottom">
+            <span id="status" role="status"></span
+            ><button id="export">Save WAV ↓</button>
+          </div>
+        </footer>
+      </article>
+    </main>
+    <dialog id="gallery">
+      <div class="overline">
+        <span class="cap">Recorded locally</span
+        ><button id="close">Close ×</button>
+      </div>
+      <h2>Voice samples</h2>
+      <p>
+        Six ComfyUI runs and two app recordings. Compare takes 06–08 for the
+        same passage.
+      </p>
+      <div id="takes"></div>
+      <audio id="sample" controls></audio>
+    </dialog>
+    <script src="/ui/app.js"></script>
+  </body>
+</html>

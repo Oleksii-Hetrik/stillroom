@@ -1,0 +1,41 @@
+{
+  "1": {
+    "class_type": "StillroomPrepare",
+    "inputs": {
+      "source": "Session,Duration,Questions solved\nMorning,25 minutes,8\nEvening,20 minutes,6\n",
+      "mode": "table",
+      "describe_links": true
+    },
+    "_meta": {
+      "title": "Source  /  03 Table review"
+    }
+  },
+  "2": {
+    "class_type": "StillroomSpeak",
+    "inputs": {
+      "engine": "Kokoro",
+      "voice": "Major",
+      "tone": "Focused",
+      "script": [
+        "1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Narrator  /  Major"
+    }
+  },
+  "3": {
+    "class_type": "SaveAudio",
+    "inputs": {
+      "filename_prefix": "Stillroom/03 Table review",
+      "audio": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Listen  /  FLAC"
+    }
+  }
+}

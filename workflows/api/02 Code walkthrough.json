@@ -1,0 +1,41 @@
+{
+  "1": {
+    "class_type": "StillroomPrepare",
+    "inputs": {
+      "source": "def passed(scores, threshold=70):\n    return [score for score in scores if score >= threshold]\n",
+      "mode": "code",
+      "describe_links": true
+    },
+    "_meta": {
+      "title": "Source  /  02 Code walkthrough"
+    }
+  },
+  "2": {
+    "class_type": "StillroomSpeak",
+    "inputs": {
+      "engine": "Kokoro",
+      "voice": "Scout",
+      "tone": "Natural",
+      "script": [
+        "1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Narrator  /  Scout"
+    }
+  },
+  "3": {
+    "class_type": "SaveAudio",
+    "inputs": {
+      "filename_prefix": "Stillroom/02 Code walkthrough",
+      "audio": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Listen  /  FLAC"
+    }
+  }
+}

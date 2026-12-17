@@ -1,0 +1,52 @@
+{
+  "4": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "stillroom-temperature.png"
+    },
+    "_meta": {
+      "title": "Source  /  choose image"
+    }
+  },
+  "1": {
+    "class_type": "StillroomImage",
+    "inputs": {
+      "mode": "image",
+      "image": [
+        "4",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Interpret  /  Qwen3-VL"
+    }
+  },
+  "2": {
+    "class_type": "StillroomSpeak",
+    "inputs": {
+      "engine": "Kokoro",
+      "voice": "Atlas",
+      "tone": "Natural",
+      "script": [
+        "1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Narrator  /  Atlas"
+    }
+  },
+  "3": {
+    "class_type": "SaveAudio",
+    "inputs": {
+      "filename_prefix": "Stillroom/04 Describe a chart",
+      "audio": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Listen  /  FLAC"
+    }
+  }
+}

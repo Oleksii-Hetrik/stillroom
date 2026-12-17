@@ -1,0 +1,38 @@
+STILLROOM LITE    |    First public prototype 0.1.0-alpha.1    |    Windows x64
+
+1. In File Explorer, right-click the ZIP and choose Extract All.
+   Pick a short, writable folder such as Downloads. Open Stillroom Lite.
+2. Double-click Start Stillroom (Windows may hide the .cmd extension).
+   Leave the black window open. The first run downloads about 182 MB
+   from GitHub and PyPI unless this folder is already set up. Wait for
+   Setup complete. After setup the folder can run offline.
+3. Your browser opens the reader. If needed, go to http://127.0.0.1:8766/
+   Choose Notes or Table and press Play. For your own text, paste it,
+   select Auto - mixed content, then Prepare narration and Play.
+4. Click a sentence to jump. Use the arrows, speed menu or time slider.
+   Edit script corrects the words before speech. Save WAV exports up to
+   120 sentences. Stop with Ctrl+C in the black window, then close the tab.
+
+English only. No account, separate Python installation, ComfyUI or GPU
+needed. Five CPU voices with three pace/volume presets. Try TXT, Markdown,
+HTML, CSV, TSV, DOCX, XLSX and PDFs with selectable text. Use trusted files.
+Scans, image descriptions, code explanations, AI rewrites, VoiceDesign,
+the audio samples gallery and ComfyUI routing require the full setup.
+Code may be read literally. Check table headings and numbers before study.
+
+Use a 64-bit Intel/AMD Windows PC, a recent browser and 1 GB of free space
+plus room for recordings. This unsigned prototype is still in development.
+Use the official release. If Windows blocks it, check the source and your
+PC policy. Do not disable security features. Missing MSVCP140.dll? See
+Microsoft Visual C++ x64 Redistributable on the project page.
+
+Download interrupted? Check internet access and run Start Stillroom again.
+For a damaged folder, extract a fresh copy. Move the entire folder only
+after stopping. Each copy keeps audio under support\.runtime\cache.
+Clear that folder after closing if reading sensitive material. Remove the
+whole extracted folder to uninstall. Saved WAVs remain where you put them.
+Do not share a used folder or private documents in bug reports.
+
+https://github.com/Oleksii-Hetrik/stillroom
+Planned improvements include better table phrasing and easier setup.
+See NOTICES.txt for component sources and licenses.

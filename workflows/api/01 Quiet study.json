@@ -1,0 +1,41 @@
+{
+  "1": {
+    "class_type": "StillroomPrepare",
+    "inputs": {
+      "source": "# The quiet hour\n\nA cool room can make it easier to concentrate. Compare the two sessions below.\n\n| Session | Duration | Questions solved |\n| --- | --- | --- |\n| Morning | 25 minutes | 8 |\n| Evening | 20 minutes | 6 |\n\nSee [the study notes](https://example.org/notes) or C:\\Study\\review.pdf.\n",
+      "mode": "auto",
+      "describe_links": true
+    },
+    "_meta": {
+      "title": "Source  /  01 Quiet study"
+    }
+  },
+  "2": {
+    "class_type": "StillroomSpeak",
+    "inputs": {
+      "engine": "Kokoro",
+      "voice": "Velvet",
+      "tone": "Soft",
+      "script": [
+        "1",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Narrator  /  Velvet"
+    }
+  },
+  "3": {
+    "class_type": "SaveAudio",
+    "inputs": {
+      "filename_prefix": "Stillroom/01 Quiet study",
+      "audio": [
+        "2",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Listen  /  FLAC"
+    }
+  }
+}
