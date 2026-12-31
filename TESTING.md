@@ -1,5 +1,11 @@
 # Test record
 
+## 2026-12-31 · macOS portable prototype 0.1.0-alpha.2
+
+[GitHub Actions run 52965315236](https://github.com/Oleksii-Hetrik/stillroom/actions/runs/52965315236) passed on Apple silicon macOS 15 and 26 and Intel macOS 15. All three builds matched the 99,742-byte release ZIP, SHA-256 `4ac44a2d51dd83c1bd9dfe4fe70bf3fd27f5d6b06bad0aab8b38e2610ea6b3d7`. The test extracted with ditto, started the executable .command, downloaded and verified dependencies, checked the home page and mixed table preparation, and measured non-silent mono 24 kHz PCM for all five voices. The bundled interpreter passed Word, Excel and text PDF fixtures. After shutdown the folder was moved to a path containing spaces and an accented character. The launcher restarted and generated fresh speech.
+
+Installed file bytes excluding cache and symlinks measured 371,026,475 on Apple silicon and 384,857,445 on Intel. The browser auto-open was disabled in CI. Finder, Gatekeeper, Safari playback and listening quality on a personal Mac remain untested. A Windows regression build on the development machine passed five voices, muted Edge playback, navigation and WAV export. The published Windows archive was unchanged.
+
 ## 2026-12-17 · Lite 0.1.0-alpha.1
 
 On one Windows x64 development PC, extracted the starter and offline test archives into separate temporary paths containing spaces. Ran embedded Python with PATH restricted to Windows System32. The starter retrieved 46 verified files totaling 182,028,440 bytes. The local offline copy skipped downloads. All five voices produced non-silent 24 kHz samples in both builds. Both Auto modes preserved surrounding text and the table value. Muted Edge exercised playback, pause, next sentence, Notes and Table examples and an 8.66 second WAV export. The check launched the bundled server with browser auto-open suppressed. No second PC, human listening assessment or isolated network test yet.
