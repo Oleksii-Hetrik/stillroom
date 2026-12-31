@@ -1,4 +1,5 @@
 """Produce a reproducible macOS starter ZIP on any development host."""
+
 import shutil
 import tempfile
 from pathlib import Path
@@ -28,11 +29,17 @@ def build():
         with ZipFile(dest, "w") as archive:
             for file in sorted(root.rglob("*"), key=lambda f: f.as_posix()):
                 if file.is_file():
-                    info = ZipInfo(file.relative_to(folder).as_posix(), (2026, 12, 17, 0, 0, 0))
+                    info = ZipInfo(
+                        file.relative_to(folder).as_posix(), (2026, 12, 17, 0, 0, 0)
+                    )
                     info.create_system = 3
-                    info.external_attr = (0o100755 if file.suffix == ".command" else 0o100644) << 16
+                    info.external_attr = (
+                        0o100755 if file.suffix == ".command" else 0o100644
+                    ) << 16
                     archive.writestr(info, file.read_bytes().replace(b"\r\n", b"\n"))
-    dest.with_suffix(".zip.sha256").write_text(f"{sha(dest)}  {NAME}\n", encoding="ascii", newline="\n")
+    dest.with_suffix(".zip.sha256").write_text(
+        f"{sha(dest)}  {NAME}\n", encoding="ascii", newline="\n"
+    )
     print(sha(dest), dest, dest.stat().st_size)
 
 
