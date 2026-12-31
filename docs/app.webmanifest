@@ -1,0 +1,3 @@
+{
+  "name":"Stillroom · Study reader","short_name":"Stillroom","start_url":"./","scope":"./","display":"standalone","background_color":"#f5f4eb","theme_color":"#f5f4eb","icons":[{"src":"./icon.png","type":"image/png","sizes":"512x512","purpose":"any maskable"}]
+}

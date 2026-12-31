@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Stillroom · Web prototype</title>
+  <link rel="manifest" href="./app.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="icon" href="./icon.png" />
+  <meta name="theme-color" content="#f5f4eb" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co; worker-src 'self' blob:; script-src 'self' blob: 'wasm-unsafe-eval'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'"
+  />
+  <link rel="stylesheet" href="./style.css" />
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 45 36" aria-hidden="true">
+          <path
+            d="M3 15v7m6-13v18M15 4v28m6-20v12m6-16v20m6-22v24m6-16v8"
+          /></svg
+        >Stillroom
+      </div>
+      <span class="local" id="offline">Web prototype</span>
+      <button id="samples">Install &amp; help</button>
+    </header>
+    <main>
+      <aside>
+        <div class="overline">
+          <span class="cap">01 &nbsp; Source</span
+          ><button id="open">Open file ↗</button>
+        </div>
+        <input
+          hidden
+          type="file"
+          id="file"
+          accept=".pdf,.docx,.xlsx,.txt,.md,.csv,.tsv,.html,.htm,.log,.json,text/*"
+        />
+        <textarea
+          id="source"
+          placeholder="Paste notes, a passage or a table…"
+          aria-label="Source material"
+          maxlength="60000"
+        ></textarea>
+        <div class="examples">
+          Try <button id="notes">Notes</button><button id="table">Table</button
+          ><button id="clear">Clear</button>
+        </div>
+        <label class="field"
+          >Read as<select id="mode">
+            <option value="mixed">Auto · mixed</option>
+            <option value="auto">Auto · detect</option>
+            <option value="table">Read a table</option>
+            <option value="script">Plain script</option>
+          </select></label
+        >
+        <label class="check"
+          ><input type="checkbox" id="describe" checked />Include short link
+          labels</label
+        >
+        <button class="primary" id="prepare">
+          Prepare narration <span>→</span>
+        </button>
+        <small id="issue" role="alert" hidden></small>
+        <div class="divider"></div>
+        <span class="cap">02 &nbsp; Narrator</span>
+        <label class="field"
+          >Voice<select id="voice">
+            <option value="">Device · English</option>
+          </select></label
+        >
+        <div id="tones" class="tabs">
+          <button aria-pressed="true">Soft</button
+          ><button aria-pressed="false">Natural</button
+          ><button aria-pressed="false">Focused</button>
+        </div>
+        <button id="get">Get 5 Kokoro voices · 119 MB ↓</button>
+        <progress
+          hidden
+          id="progress"
+          max="118707135"
+          value="0"
+          aria-label="Voice download"
+        ></progress>
+        <small id="hint" role="status"
+          >Use a device voice now or download Kokoro for fine seeking and WAV
+          export.</small
+        >
+      </aside>
+      <article>
+        <section class="paper">
+          <div class="overline">
+            <span class="cap">Reading window</span>
+            <div>
+              <button hidden id="cancel">Cancel</button
+              ><button id="edit">Edit script</button>
+            </div>
+          </div>
+          <h1 id="title">The quiet hour</h1>
+          <div id="meta"></div>
+          <div id="lines" aria-label="Narration text"></div>
+          <textarea hidden id="editor" aria-label="Edit narration"></textarea>
+        </section>
+        <footer>
+          <div class="transport">
+            <button id="prev" aria-label="Previous sentence">❮</button
+            ><button id="play" aria-label="Play">▶</button
+            ><button id="next" aria-label="Next sentence">❯</button>
+            <div class="track">
+              <div>
+                <span id="position">Ready</span><span id="clock">0:00</span>
+              </div>
+              <input
+                type="range"
+                aria-label="Seek within sentence"
+                id="seek"
+                min="0"
+                max="1000"
+                value="0"
+              />
+            </div>
+            <select id="speed" aria-label="Playback speed">
+              <option value="0.8">0.8×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.2">1.2×</option>
+              <option value="1.5">1.5×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+          <div class="bottom">
+            <span id="status" role="status"></span
+            ><button id="export" hidden>Save WAV ↓</button>
+          </div>
+        </footer>
+      </article>
+    </main>
+    <dialog id="gallery">
+      <div class="overline">
+        <span class="cap">Web prototype · 0.1 · May change</span
+        ><button id="close">Close ×</button>
+      </div>
+      <h2>Read on iPad</h2>
+      <p>
+        In Safari tap Share → More → Add to Home Screen. Enable Open as Web App
+        if offered. Open the new icon before downloading voices. The Home Screen
+        app may have separate storage.
+      </p>
+      <p>
+        Paste a passage or open TXT, Markdown, HTML, CSV, TSV, DOCX, XLSX or a
+        text PDF. Office and PDF readers download on first use. Check
+        spreadsheet dates and units. Prepare narration, check the script and
+        press Play. Tap a sentence to jump. No OCR, document scans or AI
+        explanations in this preview.
+      </p>
+      <p>
+        Device speech needs an installed English voice. For offline reading,
+        download Kokoro here while online. The five voices come from Hugging
+        Face and jsDelivr. Keep the app in front during setup and playback.
+        Leaving the app pauses speech.
+      </p>
+      <p>
+        Reading stays on this device. The app stores voice files and your voice
+        selection. It forgets your text on reload. Browser storage may be
+        cleared, requiring another download.
+      </p>
+      <p id="cacheInfo"></p>
+      <button id="remove" hidden>Remove Kokoro files</button>
+      <p>
+        <a
+          href="https://github.com/Oleksii-Hetrik/stillroom"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Project and feedback ↗</a
+        >
+      </p>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

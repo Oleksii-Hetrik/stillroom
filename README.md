@@ -2,6 +2,16 @@
 
 Stillroom turns English notes, documents and tables into speech on your Mac or Windows PC. Follow the highlighted sentence, click to hear a difficult section again, or edit the words before listening. For example, a spreadsheet entry becomes “The morning session lasted 25 minutes, with 8 questions solved.”
 
+## Try the iPad web prototype
+
+**[Open Stillroom in Safari](https://oleksii-hetrik.github.io/stillroom/)** · [Features, privacy and limitations](web/README.md)
+
+1. In Safari tap **Share → More → Add to Home Screen**. If offered, turn on **Open as Web App** and tap **Add**.
+2. Launch **Stillroom** from the new icon while online. Tap **Notes → Play** to try an installed English voice.
+3. For the five Kokoro voices, tap **Get 5 Kokoro voices** (119 MB). Wait for the voices to finish saving. Try **Table → Play**.
+
+This experimental version runs on the device. No desktop computer, App Store account or ComfyUI needed. Keep it in the foreground. Office and PDF readers download on first use. Reloading clears your text. Browser storage can be evicted. Features may change.
+
 ## Download a portable prototype
 
 **Early preview. Features, setup and file formats may change.** Choose your computer below. Both downloads run from an extracted folder, use the CPU and work offline after the first setup. You need a browser, a writable folder and about 1 GB of free space. No separate Python installation, account, ComfyUI or dedicated GPU is needed.
