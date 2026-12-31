@@ -31,6 +31,62 @@ def pack(root, suffix):
     print(dest, dest.stat().st_size, "extracted", size, flush=True)
 
 
+def copy_reader(support):
+    (support / "lite.flag").touch()
+    # Exclude uncommitted changes to the full-edition launcher.
+    (support / "app.py").write_bytes(
+        subprocess.check_output(["git", "show", "HEAD:app.py"])
+    )
+    for file in (
+        "engine.py",
+        "settings.py",
+        "prepare.py",
+        "mixed.py",
+        "narration.py",
+        "ui/app.js",
+        "ui/style.css",
+        "ui/index.html",
+        "examples/field-notes.md",
+        "examples/results.csv",
+    ):
+        (support / file).parent.mkdir(exist_ok=True)
+        shutil.copyfile(file, support / file)
+    for file, pairs in {
+        "ui/index.html": [
+            ("<title>Stillroom ", "<title>Stillroom Lite "),
+            ("Local reader", "Lite · CPU · Prototype"),
+            ('id="samples"', 'hidden id="samples"'),
+            ("Documents, images, tables or code", "Text, documents or tables"),
+            ("notes, or code", "notes, or a table"),
+            ('data-n="1"', 'hidden data-n="1"'),
+            ('data-n="3"', 'hidden data-n="3"'),
+            ('value="Kokoro">Kokoro · fast', 'value="Kokoro">Kokoro · CPU'),
+            (
+                '<label class="check"\n          ><input id="comfy"',
+                '<label hidden class="check"\n          ><input disabled id="comfy"',
+            ),
+            *[
+                (f'option value="{v}"', f'option disabled hidden value="{v}"')
+                for v in ("ocr", "explain", "code", "VoiceDesign")
+            ],
+        ],
+        "ui/app.js": [
+            (
+                "analyzing tables, images or code can take a moment.",
+                "checking the reading order.",
+            ),
+            ("a table, or a piece of code", "a table, or your notes"),
+        ],
+    }.items():
+        path = support / file
+        text = path.read_text(encoding="utf8")
+        for before, after in pairs:
+            if text.count(before) != 1:
+                raise ValueError(before)
+            text = text.replace(before, after)
+        path.write_text(text, encoding="utf8")
+
+
 def build(offline):
     BASE.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=BASE) as folder:
@@ -66,59 +122,7 @@ def build(offline):
             )
         for file in ("files.json", "setup_lite.py", "server.py", "comfy_client.py"):
             shutil.copyfile(Path("lite") / file, support / file)
-        (support / "lite.flag").touch()
-        # Exclude uncommitted changes to the full-edition launcher.
-        (support / "app.py").write_bytes(
-            subprocess.check_output(["git", "show", "HEAD:app.py"])
-        )
-        for file in (
-            "engine.py",
-            "settings.py",
-            "prepare.py",
-            "mixed.py",
-            "narration.py",
-            "ui/app.js",
-            "ui/style.css",
-            "ui/index.html",
-            "examples/field-notes.md",
-            "examples/results.csv",
-        ):
-            (support / file).parent.mkdir(exist_ok=True)
-            shutil.copyfile(file, support / file)
-        for file, pairs in {
-            "ui/index.html": [
-                ("<title>Stillroom ", "<title>Stillroom Lite "),
-                ("Local reader", "Lite · CPU · Prototype"),
-                ('id="samples"', 'hidden id="samples"'),
-                ("Documents, images, tables or code", "Text, documents or tables"),
-                ("notes, or code", "notes, or a table"),
-                ('data-n="1"', 'hidden data-n="1"'),
-                ('data-n="3"', 'hidden data-n="3"'),
-                ('value="Kokoro">Kokoro · fast', 'value="Kokoro">Kokoro · CPU'),
-                (
-                    '<label class="check"\n          ><input id="comfy"',
-                    '<label hidden class="check"\n          ><input disabled id="comfy"',
-                ),
-                *[
-                    (f'option value="{v}"', f'option disabled hidden value="{v}"')
-                    for v in ("ocr", "explain", "code", "VoiceDesign")
-                ],
-            ],
-            "ui/app.js": [
-                (
-                    "analyzing tables, images or code can take a moment.",
-                    "checking the reading order.",
-                ),
-                ("a table, or a piece of code", "a table, or your notes"),
-            ],
-        }.items():
-            path = support / file
-            text = path.read_text(encoding="utf8")
-            for before, after in pairs:
-                if text.count(before) != 1:
-                    raise ValueError(before)
-                text = text.replace(before, after)
-            path.write_text(text, encoding="utf8")
+        copy_reader(support)
         pack(root, "")
         if offline:
             subprocess.run(

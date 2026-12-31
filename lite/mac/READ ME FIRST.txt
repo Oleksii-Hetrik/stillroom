@@ -1,0 +1,34 @@
+STILLROOM LITE   |   macOS portable prototype   |   0.1.0-alpha.2
+
+An early English study reader. Features and file formats may change.
+For macOS 15 Sequoia or later, Apple silicon or Intel. Allow 1 GB of
+free space plus recordings. No Homebrew, Python, ComfyUI or account needed.
+
+1. Unzip the download. Move the whole Stillroom Lite folder somewhere
+   writable, such as your home folder. Keep the support folder inside.
+2. Double-click Start Stillroom.command in Finder. This is an unsigned
+   prototype. Only open a copy you trust from the official release.
+   If blocked, see Apple's guidance and follow your Mac's security policy.
+   https://support.apple.com/en-us/102445
+3. Leave Terminal open. The first launch downloads around 207 MB from
+   GitHub and PyPI and verifies file hashes. Later launches work offline.
+   If interrupted, check your internet connection and reopen the launcher.
+4. In your browser choose Notes and press Play. If it does not open, go to
+   http://127.0.0.1:8766/ while Terminal is running.
+5. Paste English text, choose Auto - mixed content and Prepare narration.
+   Click a sentence to jump. Edit the script to correct it before listening.
+   Save WAV exports up to 120 segments.
+6. Press Control+C in Terminal to stop, then close the browser tab.
+
+This portable version runs Kokoro on your CPU. It reads notes, tables,
+Markdown, HTML, CSV/TSV, DOCX, XLSX and PDFs with selectable text.
+Check table labels and values. Code is literal. No image reading, scanned
+pages, AI explanations, VoiceDesign or ComfyUI routing. Use trusted files.
+
+After closing, move the whole folder or delete it to uninstall. Cached
+speech stays in support/.runtime/cache. Saved WAVs remain where exported.
+Share the original release link, never a used folder. To update or switch
+processor families, extract a fresh ZIP. There is no auto-updater.
+
+Help, updates and feedback
+https://github.com/Oleksii-Hetrik/stillroom

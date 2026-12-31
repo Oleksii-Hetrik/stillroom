@@ -1,0 +1,20 @@
+Stillroom Lite - portable macOS prototype
+The starter downloads CPython 3.12.16 (20261215) from
+https://github.com/astral-sh/python-build-standalone/releases/tag/20261215
+See https://docs.python.org/3.12/license.html and runtime license files.
+The launcher pins runtime hashes. support/arm64.json and support/x86_64.json
+list the dependencies, download URLs, byte counts and SHA-256 digests.
+Package licenses and notices are under support/packages in the installed
+.dist-info directories and component folders. These include third-party
+software such as Phonemizer, eSpeak NG, ONNX Runtime, NumPy and PDFium.
+https://github.com/bootphon/phonemizer
+https://github.com/espeak-ng/espeak-ng
+https://github.com/thewh1teagle/espeakng-loader
+https://github.com/thewh1teagle/kokoro-onnx
+https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0
+https://huggingface.co/hexgrad/Kokoro-82M
+https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md
+
+The quantized Kokoro model and voice pack come from the release above.
+Third-party components retain their own terms. Share the original starter
+link instead of redistributing an installed copy or its cache.

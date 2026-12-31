@@ -1,4 +1,4 @@
-"""Isolated Windows edition. No ComfyUI calls or model workers."""
+"""Portable Lite edition. No ComfyUI calls or model workers."""
 import sys
 import threading
 import webbrowser

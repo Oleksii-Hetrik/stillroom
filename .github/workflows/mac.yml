@@ -1,0 +1,26 @@
+name: Test macOS portable ZIP
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/macos-portable]
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify ZIP
+        run: |
+          python3 lite/build_mac.py
+          cd .runtime
+          shasum -a 256 -c *.zip.sha256
+      - name: First launch, narration, speech and restart
+        run: python3 lite/test_mac.py .runtime/*.zip

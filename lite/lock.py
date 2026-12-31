@@ -15,7 +15,7 @@ def wheel(spec):
     name, version = spec.split("==")
     response = subprocess.check_output(
         [
-            "curl.exe",
+            "curl",
             "-fsSL",
             "--retry",
             "2",

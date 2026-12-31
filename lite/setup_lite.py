@@ -1,4 +1,4 @@
-"""First start uses only embedded Python and Windows curl. Later starts are offline."""
+"""First launch uses the portable Python runtime and system curl."""
 import concurrent.futures
 import hashlib
 import json
@@ -9,7 +9,9 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parent
-LOCK = ROOT / "files.json"
+MAC = sys.platform == "darwin"
+LOCK = ROOT / (os.uname().machine + ".json" if MAC else "files.json")
+CURL = "/usr/bin/curl" if MAC else str(Path(os.environ["SystemRoot"]) / "System32" / "curl.exe")
 PACKAGES = ROOT / "packages"
 MODELS = ROOT / "models" / "tts" / "Kokoro-82M"
 
@@ -31,7 +33,7 @@ def install(item):
     if not file.exists() or digest(file) != item["sha256"]:
         print("Downloading", item["name"], flush=True)
         tmp = file.with_suffix(".part")
-        subprocess.run([str(Path(os.environ["SystemRoot"]) / "System32" / "curl.exe"),
+        subprocess.run([CURL,
             "-q", "--fail", "--silent", "--show-error", "--location", "--proto", "=https",
             "--retry", "2", "--connect-timeout", "20", "--max-time", "600",
             "-o", str(tmp), item["url"]], check=True)
@@ -52,9 +54,11 @@ def setup():
     ready = ROOT / "ready.txt"
     if ready.exists() and ready.read_text() == digest(LOCK):
         return
-    print("First launch downloads 182 MB from PyPI and GitHub. Keep this window open.")
+    files = json.loads(LOCK.read_text())
+    size = sum(f["size"] for f in files) / 1e6
+    print(f"Setup downloads up to {size:.1f} MB from PyPI and GitHub. Keep this window open.")
     with concurrent.futures.ThreadPoolExecutor(4) as pool:
-        list(pool.map(install, json.loads(LOCK.read_text())))
+        list(pool.map(install, files))
     ready.write_text(digest(LOCK))
     print("Setup complete. You can now use Stillroom offline.")
 
